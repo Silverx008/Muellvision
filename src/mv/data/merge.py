@@ -24,7 +24,7 @@ from mv.data.labelstudio import export_remap, remap_yolo_text
 from mv.data.yolo import IMG_EXTS, Box, sha1
 
 LS_PREFIX = re.compile(r"^[0-9a-f]{8}-")
-OWN_PATTERN = r"^(IMG_\d|PXL_|WhatsApp_Image)"
+OWN_PATTERN = r"^(IMG[_-]?\d|PXL_\d|WhatsApp_Image)"  # phone camera names (Oppo: IMG20261205090845)
 REPORT_COLS = ["name", "status", "part", "kept_from", "boxes", "also_in", "disagree_with", "image", "note"]
 
 

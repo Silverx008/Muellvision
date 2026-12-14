@@ -40,3 +40,15 @@ def test_merge_priority_conflicts_missing_and_own(tmp_path):
     assert (out / "own" / "images" / "IMG_20261207_1.jpg").exists()
     with open(out / "merge_report.csv", encoding="utf-8") as f:
         assert len(list(csv.DictReader(f))) == 4
+
+
+def test_own_pattern_matches_phone_names():
+    import re
+
+    from mv.data.merge import OWN_PATTERN
+
+    own = re.compile(OWN_PATTERN)
+    for n in ["IMG_20261207_073416813", "IMG20261205090845", "WhatsApp_Image_2026-12-07_at_08.08.13", "PXL_20261201_1"]:
+        assert own.search(n), n
+    for n in ["Metal_300", "plastic62", "73", "Paper_42"]:
+        assert not own.search(n), n
