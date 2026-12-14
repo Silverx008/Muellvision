@@ -1,25 +1,87 @@
-"""Ingest a Label Studio 'YOLO' export (images/, labels/, classes.txt) as one own recording series (test set)."""
+"""Label Studio exports: remap labels to configs/classes.yaml by name, and ingest own recording series.
+
+Label Studio numbers labels alphabetically in its YOLO and COCO exports (beverage_carton = 0, ...), and older
+projects use other label names. So an export is never taken by its ids: every export id is looked up by its
+name in configs/maps/labelstudio.yaml and rewritten to the canonical id.
+"""
 
 from __future__ import annotations
 
+import json
+import re
 import shutil
 from pathlib import Path
 
-from mv.config import class_names
+from mv.config import class_id, class_names, load_yaml
 from mv.data.yolo import IMG_EXTS
+from mv.paths import CONFIGS
+
+MAP_FILE = CONFIGS / "maps" / "labelstudio.yaml"
 
 
-def check_classes(export: Path) -> None:
-    f = export / "classes.txt"
-    if not f.exists():
-        return
-    got = [ln.strip() for ln in f.read_text().splitlines() if ln.strip()]
-    if got != class_names():
-        raise ValueError(f"classes.txt order {got} != configs/classes.yaml {class_names()}. Fix the LS config.")
+def normalise(name: str) -> str:
+    return re.sub(r"[\s\-+/_]+", "_", name.strip().lower()).strip("_")
+
+
+def alias_map(map_file: Path = MAP_FILE) -> dict[str, str]:
+    """Normalised label name -> canonical class name (canonical names always map to themselves)."""
+    aliases = {normalise(c): c for c in class_names()}
+    for k, v in (load_yaml(map_file).get("map") or {}).items():
+        if v not in class_names():
+            raise ValueError(f"{map_file}: '{k}' maps to unknown class '{v}'")
+        aliases[normalise(k)] = v
+    return aliases
+
+
+def build_remap(names: dict[int, str], map_file: Path = MAP_FILE) -> dict[int, int]:
+    """Export id -> canonical id. Raises on names that are not in the alias table."""
+    aliases = alias_map(map_file)
+    unknown = sorted(n for n in names.values() if normalise(n) not in aliases)
+    if unknown:
+        raise ValueError(f"unknown Label Studio label(s) {unknown}. Add them to {map_file} after checking what they mean.")
+    return {i: class_id(aliases[normalise(n)]) for i, n in names.items()}
+
+
+def export_names(export: Path) -> dict[int, str]:
+    """Label names by export id, from classes.txt (YOLO export) or notes.json (written next to it)."""
+    classes_txt = export / "classes.txt"
+    if classes_txt.exists():
+        lines = [ln.strip() for ln in classes_txt.read_text(encoding="utf-8").splitlines() if ln.strip()]
+        return dict(enumerate(lines))
+    notes = export / "notes.json"
+    if notes.exists():
+        return {int(c["id"]): c["name"] for c in json.loads(notes.read_text(encoding="utf-8"))["categories"]}
+    raise FileNotFoundError(f"{export} has neither classes.txt nor notes.json; is this a Label Studio YOLO export?")
+
+
+def export_remap(export: Path, map_file: Path = MAP_FILE) -> dict[int, int]:
+    return build_remap(export_names(export), map_file)
+
+
+def remap_yolo_text(text: str, remap: dict[int, int], where: str = "") -> str:
+    """Rewrite the class id of every YOLO label line. Raises on an id the export does not define."""
+    out = []
+    for i, ln in enumerate(text.splitlines(), 1):
+        if not ln.strip():
+            continue
+        c, *rest = ln.split()
+        if int(c) not in remap:
+            raise ValueError(f"{where}:{i}: class id {c} is not in the export's class list")
+        out.append(" ".join([str(remap[int(c)]), *rest]))
+    return "".join(ln + "\n" for ln in out)
+
+
+def remap_coco(coco: dict, map_file: Path = MAP_FILE) -> dict:
+    """COCO export (result.json) with categories and annotation ids rewritten to configs/classes.yaml."""
+    remap = build_remap({int(c["id"]): c["name"] for c in coco["categories"]}, map_file)
+    out = dict(coco)
+    out["categories"] = [{"id": i, "name": n} for i, n in enumerate(class_names())]
+    out["annotations"] = [{**a, "category_id": remap[int(a["category_id"])]} for a in coco.get("annotations", [])]
+    return out
 
 
 def ingest_series(export: Path, series: str, dst_root: Path, source: str = "own") -> int:
-    check_classes(export)
+    remap = export_remap(export)
     imgs = sorted(p for p in (export / "images").rglob("*") if p.suffix.lower() in IMG_EXTS)
     out = dst_root / source / series
     if (out / "images").exists() and any((out / "images").iterdir()):
@@ -31,5 +93,6 @@ def ingest_series(export: Path, series: str, dst_root: Path, source: str = "own"
         shutil.copy2(img, out / "images" / f"{stem}{img.suffix.lower()}")
         lbl = export / "labels" / f"{img.stem}.txt"
         # Label Studio writes no file for an image without boxes: an empty file = reviewed background image
-        (out / "labels" / f"{stem}.txt").write_text(lbl.read_text() if lbl.exists() else "")
+        text = remap_yolo_text(lbl.read_text(), remap, str(lbl)) if lbl.exists() else ""
+        (out / "labels" / f"{stem}.txt").write_text(text)
     return len(imgs)

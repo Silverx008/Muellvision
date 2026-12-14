@@ -1,5 +1,20 @@
 # Labelling workflow
 
+## Label names and class ids
+
+Every Label Studio project uses `configs/labelstudio.xml` (Settings > Labeling Interface > Code): the five
+snake_case names, nothing else. Label Studio numbers labels **alphabetically** on export, so its ids never match
+`configs/classes.yaml`. The import scripts therefore remap by label name, using the alias table
+`configs/maps/labelstudio.yaml` (it also covers the names of our first two projects, e.g. "PET Flasche",
+"Pet bottle", "Plastik"). An unknown label name stops the import.
+
+- Check an export before importing: `python scripts/remap_labelstudio.py --export <dir> --dry-run`
+- Converted copy (YOLO or COCO): `python scripts/remap_labelstudio.py --export <dir> --out <new dir>` or
+  `--coco result.json --out result_mv.json`
+- Check any folder of YOLO labels for ids 0-4: `python scripts/check_labels.py --dir <labels dir>`
+
+Do not rename labels inside an existing project that already has annotations; the remap handles old names.
+
 ## Public folder data (RealWaste / TrashNet): review pre-labels
 
 1. `python scripts/prelabel.py --sources realwaste trashnet` writes proposals to `<folder>/labels_auto/` and
