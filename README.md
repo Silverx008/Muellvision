@@ -40,6 +40,9 @@ set MV_DATA=D:\muellvision_data                          # where images live (ne
 # 1. Public data into the data store
 python scripts/ingest_folder.py --src "C:\Users\schueler\Downloads\Muelvision_Dataset"
 python scripts/download_taco.py && python scripts/convert_taco.py
+#    or only images with some classes (same --classes for both):
+#    python scripts/download_taco.py --classes pet_bottle beverage_carton paper_cardboard
+#    python scripts/convert_taco.py --classes pet_bottle beverage_carton paper_cardboard
 # 2. Boxes for the folder datasets: propose, then review in Label Studio (docs/labelling_workflow.md)
 python scripts/prelabel.py --sources realwaste trashnet
 python scripts/import_reviewed.py --folder realwaste/Plastic --export path\to\ls_export

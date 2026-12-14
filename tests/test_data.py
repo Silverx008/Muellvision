@@ -7,7 +7,7 @@ from mv.config import class_names
 from mv.data import manifest
 from mv.data.checks import check_label_file
 from mv.data.folder import ingest
-from mv.data.taco import convert_annotations
+from mv.data.taco import convert_annotations, images_with_classes
 from mv.data.yolo import Box, coco_to_yolo, label_path
 
 
@@ -39,6 +39,28 @@ def test_taco_mapping_drops_unmapped_and_keeps_background():
     assert out["batch_1/a.jpg"] == [Box(3, 0.25, 0.5, 0.5, 1.0)]
     assert out["batch_1/b.jpg"] == []  # only unmapped objects -> background image
     json.dumps(coco)
+
+
+def test_taco_images_with_classes():
+    coco = {
+        "categories": [{"id": 1, "name": "Drink can"}, {"id": 2, "name": "Drink carton"}],
+        "images": [{"id": 10, "file_name": "batch_1/a.jpg"}, {"id": 11, "file_name": "batch_1/b.jpg"},
+                   {"id": 12, "file_name": "batch_2/c.jpg"}],
+        "annotations": [{"image_id": 10, "category_id": 1}, {"image_id": 11, "category_id": 2},
+                        {"image_id": 11, "category_id": 1}],
+    }
+    m = {"Drink can": "metal_can", "Drink carton": "beverage_carton"}
+    assert images_with_classes(coco, m, ["beverage_carton"]) == {"batch_1/b.jpg"}
+    assert images_with_classes(coco, m, ["metal_can", "beverage_carton"]) == {"batch_1/a.jpg", "batch_1/b.jpg"}
+    assert images_with_classes(coco, m, ["pet_bottle"]) == set()
+
+
+def test_taco_map_names_exist_in_taco():
+    """Every key in configs/maps/taco.yaml must be one of the 60 TACO category names."""
+    from mv.config import load_yaml
+    from mv.data.taco import MAP_FILE
+
+    assert set(load_yaml(MAP_FILE)["map"]) <= TACO_CATEGORIES
 
 
 def test_check_label_file(tmp_path):
@@ -75,3 +97,19 @@ def test_folder_ingest_detects_source(tmp_path, size, name, expected):
     stats = ingest(tmp_path / "src", tmp_path / "data")
     assert stats[f"{expected}/Plastic"] == 1
     assert len(list((tmp_path / "data" / expected / "Plastic" / "images").glob("*.jpg"))) == 1
+
+
+# TACO category names (pedropro/TACO data/annotations.json, checked 14.12.2026).
+TACO_CATEGORIES = {
+    "Aerosol", "Aluminium blister pack", "Aluminium foil", "Battery", "Broken glass", "Carded blister pack",
+    "Cigarette", "Clear plastic bottle", "Corrugated carton", "Crisp packet", "Disposable food container",
+    "Disposable plastic cup", "Drink can", "Drink carton", "Egg carton", "Foam cup", "Foam food container",
+    "Food Can", "Food waste", "Garbage bag", "Glass bottle", "Glass cup", "Glass jar", "Magazine paper",
+    "Meal carton", "Metal bottle cap", "Metal lid", "Normal paper", "Other carton", "Other plastic",
+    "Other plastic bottle", "Other plastic container", "Other plastic cup", "Other plastic wrapper", "Paper bag",
+    "Paper cup", "Paper straw", "Pizza box", "Plastic bottle cap", "Plastic film", "Plastic glooves",
+    "Plastic lid", "Plastic straw", "Plastic utensils", "Plastified paper bag", "Polypropylene bag", "Pop tab",
+    "Rope & strings", "Scrap metal", "Shoe", "Single-use carrier bag", "Six pack rings", "Spread tub",
+    "Squeezable tube", "Styrofoam piece", "Tissues", "Toilet tube", "Tupperware", "Unlabeled litter",
+    "Wrapping paper",
+}
