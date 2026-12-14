@@ -13,6 +13,9 @@ snake_case names, nothing else. Label Studio numbers labels **alphabetically** o
   `--coco result.json --out result_mv.json`
 - Check any folder of YOLO labels for ids 0-4: `python scripts/check_labels.py --dir <labels dir>`
 
+- Merge several exports into one clean folder (own photos split off into `own/`, overlaps and disagreements in
+  `merge_report.csv`): `python scripts/merge_labelstudio.py --out <new dir> --export <A> --export <B> --images <dir>`
+
 Do not rename labels inside an existing project that already has annotations; the remap handles old names.
 
 ## Public folder data (RealWaste / TrashNet): review pre-labels
