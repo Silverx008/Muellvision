@@ -1,4 +1,6 @@
-<!-- Label Studio labelling config. Label order must match configs/classes.yaml (YOLO export uses this order). -->
+<!-- Shared Label Studio labelling config for every Müllvision project (Settings > Labeling Interface > Code).
+     Use exactly these names, listed in class-id order (configs/classes.yaml). Label Studio still numbers labels
+     alphabetically on export, so exports are always remapped by name (configs/maps/labelstudio.yaml). -->
 <View>
   <Image name="image" value="$image" zoom="true" zoomControl="true"/>
   <RectangleLabels name="label" toName="image">

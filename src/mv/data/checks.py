@@ -36,6 +36,15 @@ def check_label_file(path: Path, n_classes: int) -> list[str]:
     return errors
 
 
+def check_label_dir(folder: Path) -> tuple[int, list[str]]:
+    """Check every *.txt under folder (e.g. a Label Studio export or a labels/ dir). Returns (n_files, errors)."""
+    files = sorted(p for p in folder.rglob("*.txt") if p.name not in {"classes.txt", "notes.txt"})
+    errors = []
+    for f in files:
+        errors += check_label_file(f, len(class_names()))
+    return len(files), errors
+
+
 def check_rows(rows: list[dict], root: Path) -> tuple[list[str], list[str]]:
     """Returns (errors, warnings) for labelled rows of the manifest."""
     n = len(class_names())
