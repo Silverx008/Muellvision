@@ -18,8 +18,13 @@ from mv.paths import CONFIGS
 MAP_FILE = CONFIGS / "maps" / "taco.yaml"
 
 
-def download(raw: Path, workers: int = 8, limit: int | None = None) -> tuple[int, int]:
-    """Fetch annotations.json and all images (skips files that already exist). Returns (ok, failed)."""
+def download(
+    raw: Path, workers: int = 8, limit: int | None = None, classes: list[str] | None = None
+) -> tuple[int, int]:
+    """Fetch annotations.json and the images (skips files that already exist). Returns (ok, failed).
+
+    classes: only images with at least one object of these Müllvision classes (None = all images).
+    """
     import requests
     from tqdm import tqdm
 
@@ -30,7 +35,12 @@ def download(raw: Path, workers: int = 8, limit: int | None = None) -> tuple[int
         r = requests.get(cfg["annotations_url"], timeout=60)
         r.raise_for_status()
         ann_path.write_bytes(r.content)
-    images = json.loads(ann_path.read_text())["images"][:limit]
+    coco = json.loads(ann_path.read_text())
+    images = coco["images"]
+    if classes:
+        keep = images_with_classes(coco, cfg["map"], classes)
+        images = [i for i in images if i["file_name"] in keep]
+    images = images[:limit]
 
     def fetch(img: dict) -> bool:
         dst = raw / img["file_name"]
@@ -59,6 +69,14 @@ def build_category_map(categories: list[dict], name_map: dict[str, str]) -> dict
     return {c["id"]: class_id(name_map[c["name"]]) for c in categories if c["name"] in name_map}
 
 
+def images_with_classes(coco: dict, name_map: dict[str, str], classes: list[str]) -> set[str]:
+    """file_names of images with at least one object mapped to one of `classes` (Müllvision names)."""
+    wanted = {class_id(c) for c in classes}
+    cat = build_category_map(coco["categories"], name_map)
+    ids = {a["image_id"] for a in coco["annotations"] if cat.get(a["category_id"]) in wanted}
+    return {i["file_name"] for i in coco["images"] if i["id"] in ids}
+
+
 def convert_annotations(coco: dict, name_map: dict[str, str]) -> dict[str, list[Box]]:
     """file_name -> YOLO boxes (mapped categories only). Images with only unmapped objects get []."""
     cat = build_category_map(coco["categories"], name_map)
@@ -74,8 +92,14 @@ def convert_annotations(coco: dict, name_map: dict[str, str]) -> dict[str, list[
     return out
 
 
-def convert(raw: Path, dst_root: Path, max_side: int | None = None) -> Counter:
-    """Write images (EXIF-corrected, optionally downscaled) and labels to dst_root/taco/. Returns stats."""
+def convert(
+    raw: Path, dst_root: Path, max_side: int | None = None, classes: list[str] | None = None
+) -> Counter:
+    """Write images (EXIF-corrected, optionally downscaled) and labels to dst_root/taco/. Returns stats.
+
+    classes: only convert images that contain these classes (as in `download`). Labels still cover every
+    mapped class, so a can next to a bottle is labelled metal_can and not left as background.
+    """
     from PIL import Image, ImageOps
     from tqdm import tqdm
 
@@ -83,6 +107,9 @@ def convert(raw: Path, dst_root: Path, max_side: int | None = None) -> Counter:
     max_side = max_side or cfg.get("max_side")
     coco = json.loads((raw / "annotations.json").read_text())
     labels = convert_annotations(coco, cfg["map"])
+    if classes:
+        keep = images_with_classes(coco, cfg["map"], classes)
+        labels = {f: b for f, b in labels.items() if f in keep}
     sizes = {i["file_name"]: (i["width"], i["height"]) for i in coco["images"]}
     stats: Counter = Counter()
     per_class: dict[int, int] = defaultdict(int)
