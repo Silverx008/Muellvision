@@ -14,6 +14,7 @@ labellers' projects). Rules:
 from __future__ import annotations
 
 import csv
+import json
 import re
 import shutil
 from dataclasses import dataclass, field
@@ -157,6 +158,8 @@ def merge_exports(
         report.append(row)
     out.mkdir(parents=True, exist_ok=True)
     (out / "classes.txt").write_text("".join(c + "\n" for c in class_names()), encoding="utf-8")
+    cats = [{"id": i, "name": n} for i, n in enumerate(class_names())]
+    (out / "notes.json").write_text(json.dumps({"categories": cats}, indent=2), encoding="utf-8")
     with open(out / "merge_report.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=REPORT_COLS)
         w.writeheader()

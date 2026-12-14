@@ -1,5 +1,6 @@
 import csv
 
+from mv.data.labelstudio import export_remap
 from mv.data.merge import merge_exports, original_stem
 from tests.test_labelstudio import FELIX, FEMI, _yolo_export
 
@@ -38,6 +39,7 @@ def test_merge_priority_conflicts_missing_and_own(tmp_path):
     assert report["Paper_3"]["status"] == "missing_image"
     assert report["IMG_20261207_1"]["part"] == "own"
     assert (out / "own" / "images" / "IMG_20261207_1.jpg").exists()
+    assert export_remap(out) == {i: i for i in range(5)}  # notes.json/classes.txt now in canonical order
     with open(out / "merge_report.csv", encoding="utf-8") as f:
         assert len(list(csv.DictReader(f))) == 4
 
