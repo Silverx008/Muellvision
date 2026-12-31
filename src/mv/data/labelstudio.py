@@ -38,7 +38,7 @@ def build_remap(names: dict[int, str], map_file: Path = MAP_FILE) -> dict[int, i
     aliases = alias_map(map_file)
     unknown = sorted(n for n in names.values() if normalise(n) not in aliases)
     if unknown:
-        raise ValueError(f"unknown Label Studio label(s) {unknown}. Add them to {map_file} after checking what they mean.")
+        raise ValueError(f"unknown Label Studio label(s) {unknown}. Add them to {map_file} after checking them.")
     return {i: class_id(aliases[normalise(n)]) for i, n in names.items()}
 
 

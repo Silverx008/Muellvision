@@ -16,6 +16,17 @@ snake_case names, nothing else. Label Studio numbers labels **alphabetically** o
 - Merge several exports into one clean folder (own photos split off into `own/`, overlaps and disagreements in
   `merge_report.csv`): `python scripts/merge_labelstudio.py --out <new dir> --export <A> --export <B> --images <dir>`
 
+## Public export -> data store -> folds
+
+```
+python scripts/ingest_public.py --export <export dir> --review configs/label_review_v1.csv   # MV_DATA must be empty
+python scripts/build_manifest.py && python scripts/check_labels.py
+python scripts/compare_split_options.py --version v1
+python scripts/make_splits.py --version v1 --train-only tetrapack:v1_8
+```
+
+If labels change in Label Studio, export again. A review row that no longer matches its box stops the ingest.
+
 Do not rename labels inside an existing project that already has annotations; the remap handles old names.
 
 ## Public folder data (RealWaste / TrashNet): review pre-labels

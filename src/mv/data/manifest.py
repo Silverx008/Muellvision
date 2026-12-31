@@ -5,8 +5,9 @@ Data store layout under DATA_ROOT (env MV_DATA)::
     own/<series>/images/<series>_0001.jpg      own photos = held-out TEST SET only
     own/<series>/labels/<series>_0001.txt      series = YYYYMMDD_<szenario>_<licht>
     taco/<batch>/images|labels/...             public, CV folds (grouped by TACO batch)
-    realwaste/<Folder>/images|labels|labels_auto/...   public, CV folds (grouped per image)
+    realwaste/<Folder>/images|labels|labels_auto/...   public, CV folds (grouped per object)
     trashnet/<Folder>/images|labels|labels_auto/...
+    tetrapack/v1/..., grocerystore/cartons/...         public, CV folds (grouped per object / product)
 
 ``labels/`` holds reviewed labels only. Pre-labels from scripts/prelabel.py go to ``labels_auto/`` and do not
 count as labelled until a human has reviewed them and moved them into ``labels/``.
@@ -15,12 +16,16 @@ count as labelled until a human has reviewed them and moved them into ``labels/`
 from __future__ import annotations
 
 import csv
+import re
+from functools import lru_cache
 from pathlib import Path
 
-from mv.config import class_names
+from mv.config import class_names, load_yaml
 from mv.data.yolo import iter_images, label_path, read_labels, sha1
+from mv.paths import CONFIGS
 
-PUBLIC_SOURCES = {"taco", "realwaste", "trashnet"}
+PUBLIC_SOURCES = {"taco", "realwaste", "trashnet", "tetrapack", "grocerystore"}
+GROUPS_FILE = CONFIGS / "object_groups_v1.yaml"
 OWN = "own"
 
 
@@ -36,14 +41,45 @@ def parse_series(series: str) -> tuple[str, str]:
     return (parts[1] if len(parts) > 1 else "", "_".join(parts[2:]) if len(parts) > 2 else "")
 
 
+def expand_ids(spec: str) -> list[int]:
+    """'4-6,9' -> [4, 5, 6, 9]"""
+    out = []
+    for part in spec.split(","):
+        lo, _, hi = part.strip().partition("-")
+        out += range(int(lo), int(hi or lo) + 1)
+    return out
+
+
+@lru_cache(maxsize=1)
+def object_groups() -> dict[tuple[str, str, int], str]:
+    """(source, series, image number) -> group name, from configs/object_groups_v1.yaml."""
+    out: dict[tuple[str, str, int], str] = {}
+    for source, series_map in load_yaml(GROUPS_FILE).items():
+        for series, specs in series_map.items():
+            for spec in specs:
+                ids = expand_ids(spec)
+                for n in ids:
+                    if (source, series, n) in out:
+                        raise ValueError(f"{GROUPS_FILE}: {source}/{series} {n} is in two groups")
+                    out[(source, series, n)] = f"{source}:{series}_{ids[0]}"
+    return out
+
+
 def group_of(source: str, series: str, image_id: str) -> str:
     """Grouping unit for the CV split: images of one group never end up on both sides of a fold.
 
-    own: recording series; TACO: photo batch (same place/camera/session); RealWaste/TrashNet: no session
-    info, so each image is its own group.
+    own: recording series; TACO: photo batch (same place/camera/session); Grocery Store: product;
+    the others: same object or product (configs/object_groups_v1.yaml), else the image itself.
     """
     if source in (OWN, "taco"):
         return f"{source}:{series}"
+    if source == "grocerystore":
+        return f"{source}:{re.sub(r'^gsd_(train|test)_|_[0-9]+$', '', image_id)}"
+    number = re.search(r"(\d+)(?:_-_Copy)?$", image_id)
+    if number:
+        name = object_groups().get((source, series, int(number.group(1))))
+        if name:
+            return name
     return f"{source}:{image_id}"
 
 

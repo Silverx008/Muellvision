@@ -18,17 +18,38 @@ from mv.data.manifest import OWN, dominant_class
 from mv.paths import SPLITS, data_root
 
 
-def make_splits(rows: list[dict], n_folds: int = 5, seed: int = 42, stratify_source: bool = True) -> dict:
-    """Returns {'test': [paths], 'folds': [(train_paths, val_paths), ...]} from labelled manifest rows."""
+def is_train_only(row: dict, train_only: list[str] | tuple[str, ...]) -> bool:
+    return row["source"] in train_only or row["group"] in train_only
+
+
+def make_splits(
+    rows: list[dict],
+    n_folds: int = 5,
+    seed: int = 42,
+    stratify_source: bool = True,
+    train_only: list[str] | tuple[str, ...] = (),
+) -> dict:
+    """Returns {'test': [paths], 'train_only': [paths], 'folds': [(train_paths, val_paths), ...]}.
+
+    train_only: sources ("taco") or groups ("tetrapack:v1_8") that are used for training in every fold and never
+    for validation.
+    """
     rows = [r for r in rows if r["labelled"]]
     test = sorted(r["path"] for r in rows if r["split_role"] == "test")
     pool = [r for r in rows if r["split_role"] == "cv"]
     if any(r["source"] == OWN for r in pool):
         raise AssertionError("own photos must never be in the CV folds")
+    unknown = set(train_only) - {r["source"] for r in pool} - {r["group"] for r in pool}
+    if unknown:
+        raise ValueError(f"train_only names no source or group in the manifest: {sorted(unknown)}")
+    merged = dict(zip((r["path"] for r in pool), merge_duplicate_groups(pool)))
+    fixed_groups = {merged[r["path"]] for r in pool if is_train_only(r, train_only)}
+    fixed = sorted(p for p, g in merged.items() if g in fixed_groups)
+    pool = [r for r in pool if merged[r["path"]] not in fixed_groups]
     if len({r["group"] for r in pool}) < n_folds:
         raise ValueError(f"need at least {n_folds} groups of labelled public data, got {len(pool)} images")
 
-    groups = merge_duplicate_groups(pool)
+    groups = [merged[r["path"]] for r in pool]
 
     # StratifiedGroupKFold needs >= n_folds members per stratum; fold rare strata into the most common one.
     # stratify by dominant class (and source dataset, so every fold gets a similar dataset mix)
@@ -40,8 +61,8 @@ def make_splits(rows: list[dict], n_folds: int = 5, seed: int = 42, stratify_sou
     sgkf = StratifiedGroupKFold(n_splits=n_folds, shuffle=True, random_state=seed)
     folds = []
     for tr, va in sgkf.split(pool, y, groups=groups):
-        folds.append((sorted(pool[i]["path"] for i in tr), sorted(pool[i]["path"] for i in va)))
-    out = {"test": test, "folds": folds}
+        folds.append((sorted([pool[i]["path"] for i in tr] + fixed), sorted(pool[i]["path"] for i in va)))
+    out = {"test": test, "train_only": fixed, "folds": folds}
     assert_no_leakage(rows, out)
     return out
 
@@ -88,10 +109,16 @@ def assert_no_leakage(rows: list[dict], split: dict) -> None:
         sha = {by_path[p]["sha1"] for p in fold if by_path[p]["sha1"]}
         if sha & test_sha:
             raise AssertionError(f"fold {k}: {len(sha & test_sha)} test images duplicated in the fold (sha1)")
-    # every image in exactly one val fold
+        only = set(split.get("train_only", []))
+        if only & set(va) or only - set(tr):
+            raise AssertionError(f"fold {k}: train-only images must be in train and never in val")
+    # every other image in exactly one val fold
     vals = [p for _, va in split["folds"] for p in va]
     if len(vals) != len(set(vals)):
         raise AssertionError("an image is in more than one val fold")
+    expected = {r["path"] for r in rows if r["labelled"] and r["split_role"] == "cv"} - set(split.get("train_only", []))
+    if set(vals) != expected:
+        raise AssertionError(f"{len(expected ^ set(vals))} public images are not in exactly one val fold")
 
 
 def write_splits(split: dict, rows: list[dict], version: str, seed: int, out_root: Path = SPLITS) -> Path:
@@ -124,10 +151,12 @@ def report(split: dict, rows: list[dict], version: str, seed: int) -> str:
     sep = "|" + "---|" * (len(names) + 4)
     lines = [f"# Split {version}", "", f"seed {seed}, StratifiedGroupKFold, test = own photos only.", "",
              head, sep, line("test", split["test"])]
+    if split.get("train_only"):
+        lines.append(line("train only (every fold)", split["train_only"]))
     for k, (tr, va) in enumerate(split["folds"]):
         lines += [line(f"fold {k} train", tr), line(f"fold {k} val", va)]
     lines += ["", "Leakage checks passed: no group or identical image in train and val of a fold,",
-              "no test image in any fold, every public image in exactly one val fold.", ""]
+              "no test image in any fold, every public image in exactly one val fold (train-only images in none).", ""]
     return "\n".join(lines)
 
 
@@ -144,7 +173,9 @@ def materialize(version: str, part: str, root: Path | None = None) -> Path:
     root = root or data_root()
     src = SPLITS / version
     if part == "final":
-        train = sorted({p for d in sorted(src.glob("fold_*")) for p in read_list(d / "val.txt")})
+        # train + val of the folds: train-only images are in no val list
+        folds = sorted(src.glob("fold_*"))
+        train = sorted({p for d in folds for n in ("train", "val") for p in read_list(d / f"{n}.txt")})
         val = read_list(src / "test.txt")
         if not val:
             raise ValueError("test.txt is empty: record and label own photos first")
