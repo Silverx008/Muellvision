@@ -13,7 +13,7 @@ from mv.paths import data_root
 
 ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
 ap.add_argument("--export", required=True, type=Path, help="folder with images/, labels/ and classes.txt")
-ap.add_argument("--review", type=Path, help="label review table; applies its remove/relabel rows; only for the export it was made for")
+ap.add_argument("--review", type=Path, help="apply the label review table made for exactly this export")
 ap.add_argument("--max-side", type=int, default=1280)
 a = ap.parse_args()
 
