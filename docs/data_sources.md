@@ -7,6 +7,7 @@ Verify each licence before the Doku and cite the datasets there.
 | RealWaste (UCI, Single et al. 2023) | 524x524 photos, folder per material class, no boxes | CC BY 4.0 | CV folds | image |
 | TrashNet (Yang & Thung 2016) | 512x384 photos on white background, folder per class, no boxes | MIT (repo) | CV folds | image |
 | TACO (Proença & Simões 2020) | litter in the wild, COCO boxes, 60 categories | annotations CC BY 4.0; images from Flickr, check terms | CV folds | photo batch |
+| Grocery Store Dataset (Klasson, Zhang & Kjellström, WACV 2019), <https://github.com/marcusklasson/GroceryStoreDataset> | smartphone photos in shops, 81 classes, no boxes; we prepared 28 images of 20 carton products with our own boxes | MIT (repo, checked 31.12.2026) | CV folds | product name (proposed) |
 | Own photos | top-down camera on dark mat, recording series | own | test set only | series |
 
 ## Local folder `Muelvision_Dataset` (inspected 19.11.2026)
