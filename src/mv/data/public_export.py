@@ -12,6 +12,7 @@ are applied to the copied labels. A row names the box by image, class and positi
 from __future__ import annotations
 
 import csv
+import hashlib
 import re
 import shutil
 from collections import Counter
@@ -53,6 +54,21 @@ def read_review(path: Path) -> dict[str, list[dict]]:
     return out
 
 
+def labels_digest(export: Path) -> str:
+    """Fingerprint of all label files, to tie a review table to the one export it was made for."""
+    h = hashlib.sha1()
+    for f in sorted((export / "labels").glob("*.txt")):
+        h.update(f.name.encode() + b"\n" + f.read_bytes().replace(b"\r\n", b"\n") + b"\n")
+    return h.hexdigest()
+
+
+def check_review_fits(review: Path, export: Path) -> None:
+    """A newer export holds the labellers' own decisions; an older review table must never overrule them."""
+    stamp = review.with_suffix(".sha1")
+    if not stamp.exists() or stamp.read_text().strip() != labels_digest(export):
+        raise ValueError(f"{review.name} was made for another export. Ingest this export without --review.")
+
+
 def apply_review(boxes: list[Box], rows: list[dict], image: str = "") -> list[Box]:
     """Apply 'remove' and 'relabel' rows. Every such row must match exactly one box."""
     boxes = list(boxes)
@@ -89,6 +105,8 @@ def copy_image(src: Path, dst: Path, max_side: int) -> None:
 
 def ingest_public(export: Path, dst_root: Path, review: Path | None = None, max_side: int = 1280) -> Counter:
     remap = export_remap(export)
+    if review:
+        check_review_fits(review, export)
     fixes = read_review(review) if review else {}
     stats: Counter = Counter()
     seen: dict[str, str] = {}

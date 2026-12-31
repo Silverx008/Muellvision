@@ -4,7 +4,7 @@ import pytest
 from PIL import Image
 
 from mv.data import manifest
-from mv.data.public_export import apply_review, classify, ingest_public, original_name
+from mv.data.public_export import apply_review, classify, ingest_public, labels_digest, original_name
 from mv.data.yolo import Box, read_labels
 from mv.splits import make_splits, materialize, write_splits
 
@@ -63,6 +63,9 @@ def test_ingest_remaps_reviews_and_skips_duplicates(tmp_path):
     review = tmp_path / "review.csv"
     rows = "Metal_2,metal_can,0.2,0.2,0.1,0.1,remove,,foil\nMetal_2,metal_can,0.5,0.5,0.4,0.4,ask,,?\n"
     review.write_text(HEAD + rows)
+    with pytest.raises(ValueError, match="another export"):
+        ingest_public(exp, tmp_path / "data", review)
+    review.with_suffix(".sha1").write_text(labels_digest(exp))
     stats = ingest_public(exp, tmp_path / "data", review)
     assert stats["exact duplicates skipped"] == 1 and stats["boxes removed by review"] == 1
     assert read_labels(tmp_path / "data/realwaste/Metal/labels/Metal_2.txt") == [Box(3, 0.5, 0.5, 0.4, 0.4)]
