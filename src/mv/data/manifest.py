@@ -8,6 +8,7 @@ Data store layout under DATA_ROOT (env MV_DATA)::
     realwaste/<Folder>/images|labels|labels_auto/...   public, CV folds (grouped per object)
     trashnet/<Folder>/images|labels|labels_auto/...
     tetrapack/v1/..., grocerystore/cartons/...         public, CV folds (grouped per object / product)
+    bower/cartons/..., reclaim/belt/...                public, CV folds (per image / all frames one group)
 
 ``labels/`` holds reviewed labels only. Pre-labels from scripts/prelabel.py go to ``labels_auto/`` and do not
 count as labelled until a human has reviewed them and moved them into ``labels/``.
@@ -24,7 +25,7 @@ from mv.config import class_names, load_yaml
 from mv.data.yolo import iter_images, label_path, read_labels, sha1
 from mv.paths import CONFIGS
 
-PUBLIC_SOURCES = {"taco", "realwaste", "trashnet", "tetrapack", "grocerystore"}
+PUBLIC_SOURCES = {"taco", "realwaste", "trashnet", "tetrapack", "grocerystore", "bower", "reclaim"}
 GROUPS_FILE = CONFIGS / "object_groups_v1.yaml"
 OWN = "own"
 
@@ -69,9 +70,10 @@ def group_of(source: str, series: str, image_id: str) -> str:
     """Grouping unit for the CV split: images of one group never end up on both sides of a fold.
 
     own: recording series; TACO: photo batch (same place/camera/session); Grocery Store: product;
+    RECLAIM: all frames (same packs recur on one belt); Bower: image (each photo shows a different pack);
     the others: same object or product (configs/object_groups_v1.yaml), else the image itself.
     """
-    if source in (OWN, "taco"):
+    if source in (OWN, "taco", "reclaim"):
         return f"{source}:{series}"
     if source == "grocerystore":
         return f"{source}:{re.sub(r'^gsd_(train|test)_|_[0-9]+$', '', image_id)}"

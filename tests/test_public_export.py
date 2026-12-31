@@ -19,6 +19,8 @@ HEAD = "image,class,xc,yc,w,h,action,new_class,reason\n"
     ("plastic106_-_Copy", ("trashnet", "plastic")),
     ("gsd_test_Oatly-Oat-Milk_003", ("grocerystore", "cartons")),
     ("53", ("tetrapack", "v1")),
+    ("bower_1042386249325160331", ("bower", "cartons")),
+    ("reclaim_1054", ("reclaim", "belt")),
 ])
 def test_classify(name, expected):
     assert classify(name) == expected
@@ -42,6 +44,8 @@ def test_object_groups():
     assert g("tetrapack", "v1", "8") == g("tetrapack", "v1", "100") != g("tetrapack", "v1", "1")
     assert g("grocerystore", "cartons", "gsd_test_Alpro-Shelf-Soy-Milk_012") == g(
         "grocerystore", "cartons", "gsd_train_Alpro-Shelf-Soy-Milk_010")
+    assert g("reclaim", "belt", "reclaim_1054") == g("reclaim", "belt", "reclaim_1068")
+    assert g("bower", "cartons", "bower_1") != g("bower", "cartons", "bower_2")
     assert g("realwaste", "Metal", "Metal_311") == "realwaste:Metal_311"
 
 

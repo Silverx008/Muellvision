@@ -27,6 +27,8 @@ PREFIX = re.compile(r"^[0-9a-f]{8}(?:-|__)")  # uploaded files: 'hash-name', loc
 RULES = [  # file name pattern -> (source, series); the series is the first group unless given
     (re.compile(r"^(batch_\d+)_"), "taco", None),
     (re.compile(r"^gsd_(?:train|test)_"), "grocerystore", "cartons"),
+    (re.compile(r"^bower_\d+$"), "bower", "cartons"),
+    (re.compile(r"^reclaim_\d+$"), "reclaim", "belt"),
     (re.compile(r"^\d+$"), "tetrapack", "v1"),
     (re.compile(r"^([A-Z][A-Za-z_]+?)_\d+(?:_-_Copy)?$"), "realwaste", None),
     (re.compile(r"^([a-z]+)\d+(?:_-_Copy)?$"), "trashnet", None),
