@@ -8,7 +8,7 @@
 folders:
   Cardboard:            {candidates: [paper_cardboard], role: positive}
   Paper:                {candidates: [paper_cardboard], role: positive}
-  Metal:                {candidates: [metal_can], role: positive}        # also contains non-can metal: drop those in review
+  Metal:                {candidates: [metal_can], role: positive}        # foil and other metal objects count too (docs/labelling_rules.md)
   Plastic:              {candidates: [pet_bottle, plastic_film], role: positive}  # mixed, review decides per image
   Miscellaneous Trash:  {candidates: [], role: negative}                 # review: anything that IS a trained class gets a box
 

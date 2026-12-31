@@ -16,7 +16,7 @@ Verify each licence before the Doku and cite the datasets there.
 |---|---|---|---|---|
 | Cardboard | 461 | 461 | 0 | paper_cardboard |
 | Paper | 1094 | 500 | 594 | paper_cardboard |
-| Metal | 1200 | 790 | 410 | metal_can (drop non-can metal in review) |
+| Metal | 1200 | 790 | 410 | metal_can (incl. foil and other metal objects) |
 | Plastic | 1403 | 921 | 482 | pet_bottle or plastic_film (decided per image in review) |
 | Miscellaneous Trash | 495 | 495 | 0 | negative / background (box any trained class seen) |
 
