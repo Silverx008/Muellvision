@@ -5,8 +5,9 @@ The export mixes several public datasets in one folder. Every image is sorted ba
 are kept once, and images larger than ``max_side`` are downscaled (EXIF rotation applied first, because Label Studio
 draws boxes on the rotated image). The export itself is only read.
 
-Optional: a label review table (``configs/label_review_v1.csv``) whose rows with action ``remove`` or ``relabel``
-are applied to the copied labels. A row names the box by image, class and position, so nothing is changed by accident.
+Optional: an exclude list (``configs/exclude_v1.csv``) leaves out images with label problems. A label review table
+(``configs/label_review_v1.csv``) applies its rows with action ``remove`` or ``relabel`` to the copied labels; a row
+names the box by image, class and position, so nothing is changed by accident.
 """
 
 from __future__ import annotations
@@ -105,7 +106,14 @@ def copy_image(src: Path, dst: Path, max_side: int) -> None:
         im.save(dst, quality=92)
 
 
-def ingest_public(export: Path, dst_root: Path, review: Path | None = None, max_side: int = 1280) -> Counter:
+def read_exclude(path: Path) -> set[str]:
+    with open(path, newline="", encoding="utf-8") as f:
+        return {r["image"] for r in csv.DictReader(f)}
+
+
+def ingest_public(
+    export: Path, dst_root: Path, review: Path | None = None, max_side: int = 1280, exclude: Path | None = None
+) -> Counter:
     remap = export_remap(export)
     if review:
         check_review_fits(review, export)
@@ -117,8 +125,14 @@ def ingest_public(export: Path, dst_root: Path, review: Path | None = None, max_
     names = {original_name(p.stem) for p in imgs}
     if set(fixes) - names:
         raise ValueError(f"review names images that are not in the export: {sorted(set(fixes) - names)[:5]}")
+    skip = read_exclude(exclude) if exclude else set()
+    if skip - names:
+        raise ValueError(f"exclude list names images that are not in the export: {sorted(skip - names)[:5]}")
     for img in imgs:
         name = original_name(img.stem)
+        if name in skip:
+            stats["images excluded by list"] += 1
+            continue
         source, series = classify(name)
         h = sha1(img)
         if h in seen:

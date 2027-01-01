@@ -18,6 +18,17 @@ from mv.data.manifest import OWN, dominant_class
 from mv.paths import SPLITS, data_root
 
 
+def leave_out(rows: list[dict], path: Path | None) -> list[dict]:
+    """Rows without the images listed in path (comments start with #). Unknown paths are an error."""
+    if path is None:
+        return rows
+    drop = {ln.strip() for ln in path.read_text().splitlines() if ln.strip() and not ln.startswith("#")}
+    missing = drop - {r["path"] for r in rows}
+    if missing:
+        raise ValueError(f"{path} lists images that are not in the manifest: {sorted(missing)[:5]}")
+    return [r for r in rows if r["path"] not in drop]
+
+
 def is_train_only(row: dict, train_only: list[str] | tuple[str, ...]) -> bool:
     return row["source"] in train_only or row["group"] in train_only
 

@@ -6,13 +6,14 @@ Uses manifests/manifest.csv, writes results/split_options_<version>.md. No train
 """
 
 import argparse
+from pathlib import Path
 from statistics import mean
 
 import _bootstrap  # noqa: F401
 from mv.config import class_names
 from mv.data import manifest
 from mv.paths import MANIFEST, RESULTS
-from mv.splits import instances_per_class, make_splits
+from mv.splits import instances_per_class, leave_out, make_splits
 
 BLOCK = "tetrapack:v1_8"  # 92 photos of the same five packs on one floor
 OPTIONS = {
@@ -25,9 +26,10 @@ OPTIONS = {
 ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
 ap.add_argument("--version", default="v1")
 ap.add_argument("--seed", type=int, default=42)
+ap.add_argument("--leave-out", type=Path, help="text file with images to keep out of the folds")
 a = ap.parse_args()
 
-rows = manifest.read(MANIFEST)
+rows = leave_out(manifest.read(MANIFEST), a.leave_out)
 by = {r["path"]: r for r in rows}
 names = class_names()
 total = instances_per_class([r for r in rows if r["labelled"] and r["split_role"] == "cv"])

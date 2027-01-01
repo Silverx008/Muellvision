@@ -6,7 +6,7 @@ from PIL import Image
 from mv.data import manifest
 from mv.data.public_export import apply_review, classify, ingest_public, labels_digest, original_name
 from mv.data.yolo import Box, read_labels
-from mv.splits import make_splits, materialize, write_splits
+from mv.splits import leave_out, make_splits, materialize, write_splits
 
 HEAD = "image,class,xc,yc,w,h,action,new_class,reason\n"
 
@@ -78,6 +78,17 @@ def test_ingest_remaps_reviews_and_skips_duplicates(tmp_path):
         ingest_public(exp, tmp_path / "data")
 
 
+def test_exclude_list(tmp_path):
+    exp = _export(tmp_path / "exp")
+    lst = tmp_path / "exclude.csv"
+    lst.write_text("image,reason\nbatch_1_000001,test\n")
+    stats = ingest_public(exp, tmp_path / "data", exclude=lst)
+    assert stats["images excluded by list"] == 1 and not (tmp_path / "data/taco").exists()
+    lst.write_text("image,reason\nbatch_9_000001,test\n")
+    with pytest.raises(ValueError, match="not in the export"):
+        ingest_public(exp, tmp_path / "data2", exclude=lst)
+
+
 def test_rotated_image_is_stored_upright(tmp_path):
     exp = _export(tmp_path / "exp")
     exif = Image.Exif()
@@ -111,3 +122,11 @@ def test_train_only_sources(data_store, tmp_path, monkeypatch):
     assert sum("/taco/" in ln for ln in (final.parent / "train.txt").read_text().splitlines()) == len(taco)
     with pytest.raises(ValueError, match="names no source"):
         make_splits(rows, train_only=["tacco"])
+
+
+def test_leave_out(tmp_path):
+    f = tmp_path / "out.txt"
+    f.write_text("# note\na.jpg\n")
+    assert leave_out([{"path": "a.jpg"}, {"path": "b.jpg"}], f) == [{"path": "b.jpg"}]
+    with pytest.raises(ValueError, match="not in the manifest"):
+        leave_out([{"path": "b.jpg"}], f)
