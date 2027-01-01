@@ -10,6 +10,7 @@ Verify each licence before the Doku and cite the datasets there.
 | Bower waste annotations (Bower / Sugi Group AB with Google.org), <https://huggingface.co/datasets/BowerApp/bower-waste-annotations> | phone photos of household waste with boxes; we prepared 58 images, one carton each | MIT (dataset card, checked 31.12.2026) | CV folds | image (proposed) |
 | RECLAIM Tetra Pak waste (FORTH & IRIS Technology Solutions 2024), <https://doi.org/10.5281/zenodo.11504685> | crushed cartons on a dark conveyor belt from above, no boxes; we prepared 13 RGB images with 50 own boxes | CC BY 4.0 (Zenodo page, checked 31.12.2026) | CV folds | all images one group (proposed) |
 | Grocery Store Dataset (Klasson, Zhang & Kjellström, WACV 2019), <https://github.com/marcusklasson/GroceryStoreDataset> | smartphone photos in shops, 81 classes, no boxes; we prepared 28 images of 20 carton products with our own boxes | MIT (repo, checked 31.12.2026) | CV folds | product name |
+| TetraPack Data v1 (EcosiftGowri, Roboflow Universe, 21.03.2024), <https://universe.roboflow.com/ecosiftgowri/tetrapack-data/dataset/1> | beverage cartons, 156 images stretched to 640x640, with boxes; we use 97 (`1.jpg` to `100.jpg`) with our own labels | CC BY 4.0 (checked on the dataset page 29.12.2026) | CV folds | open: several photos show the same pack and background, so not per image |
 | Own photos | top-down camera on dark mat, recording series | own | test set only | series |
 
 ## Local folder `Muelvision_Dataset` (inspected 19.11.2026)
@@ -22,5 +23,5 @@ Verify each licence before the Doku and cite the datasets there.
 | Plastic | 1403 | 921 | 482 | pet_bottle or plastic_film (decided per image in review) |
 | Miscellaneous Trash | 495 | 495 | 0 | negative / background (box any trained class seen) |
 
-No folder contains beverage cartons: those come from TACO (`Drink carton`), and the class will be the weakest
-one. Consider an extra public source for cartons and note its licence here first.
+No folder is dedicated to beverage cartons (a few are in `Cardboard`). They come from TetraPack Data, the
+Grocery Store Dataset and TACO (`Drink carton`).
