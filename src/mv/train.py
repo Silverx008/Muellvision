@@ -7,6 +7,8 @@ from pathlib import Path
 from mv.config import config_hash, load_yaml
 from mv.paths import CONFIGS, runs_root
 
+DONE = "FINISHED"  # marker file in the run folder
+
 
 def run_name(split: str, model: str, part: str, tag: str = "") -> str:
     p = part.replace("fold_", "f")
@@ -26,7 +28,9 @@ def train(model: str, data_yaml: Path, cfg_path: Path, name: str, device: str | 
     cfg.update(overrides or {})
     project = runs_root() / "detect"
     last = project / name / "weights" / "last.pt"
-    if resume and last.exists():
+    if resume and is_finished(name):
+        print(f"{name} is already finished, no training needed")
+    elif resume and last.exists():
         yolo = YOLO(str(last))
         yolo.train(resume=True)
     else:
@@ -34,12 +38,15 @@ def train(model: str, data_yaml: Path, cfg_path: Path, name: str, device: str | 
         kw = dict(cfg, data=str(data_yaml), project=str(project), name=name, exist_ok=True)
         if device:
             kw["device"] = device
+        (project / name / DONE).unlink(missing_ok=True)
         yolo.train(**kw)
+    (project / name / DONE).touch()
     best = project / name / "weights" / "best.pt"
     return {"run": name, "best": best, "cfg": cfg, "cfg_hash": config_hash(cfg), "ultralytics": __version__}
 
 
 def is_finished(name: str) -> bool:
-    return (runs_root() / "detect" / name / "weights" / "best.pt").exists() and (
-        runs_root() / "detect" / name / "results.csv"
-    ).exists()
+    """True only after training ended normally. best.pt and results.csv are written every epoch, so they also
+    exist after a Colab disconnect; an interrupted run must be resumed, not counted as a result."""
+    run = runs_root() / "detect" / name
+    return (run / DONE).exists() and (run / "weights" / "best.pt").exists()

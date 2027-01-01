@@ -8,7 +8,7 @@ import platform
 import subprocess
 from pathlib import Path
 
-from mv.paths import RESULTS
+from mv.paths import RESULTS, runs_root
 
 FIELDS = ["date", "run", "model", "fold", "split", "cfg_hash", "seed", "epochs", "imgsz", "git_commit",
           "ultralytics", "device", "P", "R", "mAP50", "mAP50_95", "infer_ms", "notes"]
@@ -33,11 +33,17 @@ def device_name() -> str:
     return platform.processor() or platform.machine()
 
 
-def append(row: dict, path: Path = RESULTS / "experiments.csv") -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    new = not path.exists() or path.stat().st_size == 0
+def append(row: dict, path: Path = RESULTS / "experiments.csv", copy: Path | None = None) -> None:
+    """Write the row to path and to a copy next to the runs (on Colab that is Drive, so it survives a disconnect)."""
     full = {"date": dt.datetime.now().isoformat(timespec="seconds"), "git_commit": git_commit(),
             "device": device_name(), **row}
+    for p in (path, copy or runs_root() / "experiments.csv"):
+        _write(full, p)
+
+
+def _write(full: dict, path: Path) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    new = not path.exists() or path.stat().st_size == 0
     with open(path, "a", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=FIELDS, extrasaction="ignore")
         if new:
