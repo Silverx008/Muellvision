@@ -1,4 +1,4 @@
-# Near-identical TetraPack photos left out of the folds (proposal, 01.01.2027). Found by dropping one photo of the most
+# Near-identical TetraPack photos left out of the folds (decided 01.01.2027). Found by dropping one photo of the most
 # similar pair again and again until beverage_carton had 290 boxes. One path per line, relative to MV_DATA.
 tetrapack/v1/images/8.jpg
 tetrapack/v1/images/10.jpg
