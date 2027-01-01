@@ -1,0 +1,17 @@
+# Label Studio label name -> Müllvision class. Exports are remapped BY NAME, never by their own ids:
+# Label Studio numbers labels alphabetically in its YOLO/COCO export, so its ids never match configs/classes.yaml.
+# Names are compared after normalisation (lower case; spaces, '-', '+', '/' -> '_'), so "Paper+Cardboard",
+# "paper cardboard" and "paper_cardboard" are the same key. The canonical names map to themselves automatically.
+# An unknown name stops the import: add it here only after checking what the labeller meant.
+map:
+  # Femi's first project (German Fraktion names)
+  pet_flasche: pet_bottle
+  kunststofffolie: plastic_film
+  getränkekarton: beverage_carton
+  metalldose: metal_can
+  papier_und_pappe: paper_cardboard
+  # Felix's first project
+  pet_bottle: pet_bottle
+  plastik: plastic_film      # OPEN: confirm with Felix that "Plastik" means plastic film only (14.12.2026)
+  metal: metal_can
+  paper_cardboard: paper_cardboard

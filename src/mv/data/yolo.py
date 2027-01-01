@@ -1,4 +1,4 @@
-"""Read/write YOLO label files and image <-> label path mapping (Ultralytics layout: .../images/x.jpg -> .../labels/x.txt)."""
+"""Read/write YOLO label files; image <-> label path mapping (Ultralytics: .../images/x.jpg -> .../labels/x.txt)."""
 
 from __future__ import annotations
 

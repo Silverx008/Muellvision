@@ -1,0 +1,172 @@
+image,class,xc,yc,w,h,action,new_class,reason
+Cardboard_70,plastic_film,0.475593,0.370293,0.407252,0.411437,remove,,second box on parts of the same carton
+Cardboard_71,plastic_film,0.611576,0.642259,0.154812,0.207810,remove,,second box on parts of the same carton
+Cardboard_132,beverage_carton,0.482566,0.459554,0.384937,0.464435,remove,,"paper cup, not a beverage carton"
+Cardboard_133,beverage_carton,0.523013,0.475593,0.644351,0.502092,remove,,"paper cup, not a beverage carton"
+Cardboard_134,beverage_carton,0.530683,0.420502,0.497908,0.567643,remove,,"paper cup, not a beverage carton"
+Cardboard_136,beverage_carton,0.508141,0.473541,0.522388,0.710991,remove,,"paper cup, not a beverage carton"
+Cardboard_158,beverage_carton,0.494573,0.431479,0.489824,0.591588,remove,,"paper cup, not a beverage carton"
+Cardboard_181,beverage_carton,0.466757,0.471506,0.531886,0.630936,remove,,"paper cup, not a beverage carton"
+Cardboard_182,beverage_carton,0.512212,0.495251,0.514247,0.721845,remove,,"paper cup, not a beverage carton"
+Cardboard_183,beverage_carton,0.502789,0.493026,0.548117,0.757322,remove,,"paper cup, not a beverage carton"
+Plastic_79,pet_bottle,0.512212,0.458273,0.354138,0.381945,remove,,not a drinks bottle
+Plastic_88,plastic_film,0.439620,0.446404,0.602442,0.605156,remove,,"rigid or non-plastic object, not film"
+Plastic_89,plastic_film,0.506784,0.401628,0.275441,0.377205,remove,,"rigid or non-plastic object, not film"
+Plastic_97,plastic_film,0.479079,0.458856,0.827057,0.652720,ask,,"clear thin-walled tray (provisional rule, Felix)"
+Plastic_184,plastic_film,0.528591,0.228731,0.005579,0.039052,remove,,stray mini box next to the real one
+Plastic_744,plastic_film,0.495251,0.549525,0.417910,0.401628,remove,,"rigid or non-plastic object, not film"
+Plastic_752,plastic_film,0.158073,0.477612,0.025780,0.005427,remove,,stray mini box next to the real one
+Plastic_782,plastic_film,0.521031,0.419946,0.710991,0.682497,ask,,"clear thin-walled tray (provisional rule, Felix)"
+Plastic_783,plastic_film,0.460651,0.467436,0.579376,0.579376,ask,,"clear thin-walled tray (provisional rule, Felix)"
+Plastic_784,pet_bottle,0.474220,0.415197,0.245590,0.252374,remove,,not a drinks bottle
+Plastic_802,plastic_film,0.455224,0.434871,0.611940,0.554953,ask,,"takeaway container, tub or lid: thin-walled tray or rigid plastic?"
+Plastic_803,plastic_film,0.511533,0.422659,0.602442,0.601085,ask,,"takeaway container, tub or lid: thin-walled tray or rigid plastic?"
+Plastic_804,plastic_film,0.510176,0.437585,0.588874,0.595658,ask,,"clear thin-walled tray (provisional rule, Felix)"
+Plastic_805,plastic_film,0.498643,0.496608,0.432836,0.415197,ask,,"takeaway container, tub or lid: thin-walled tray or rigid plastic?"
+Plastic_806,plastic_film,0.509498,0.444369,0.679783,0.677069,ask,,"clear thin-walled tray (provisional rule, Felix)"
+Plastic_807,plastic_film,0.502714,0.512212,0.557666,0.557666,ask,,"clear thin-walled tray (provisional rule, Felix)"
+Plastic_808,plastic_film,0.478290,0.478290,0.462687,0.408412,ask,,"takeaway container, tub or lid: thin-walled tray or rigid plastic?"
+Plastic_809,plastic_film,0.462008,0.447761,0.495251,0.640434,ask,,"clear thin-walled tray (provisional rule, Felix)"
+Plastic_810,plastic_film,0.502035,0.495251,0.784261,0.871099,ask,,"clear thin-walled tray (provisional rule, Felix)"
+Plastic_812,plastic_film,0.470828,0.440977,0.314790,0.531886,remove,,"rigid or non-plastic object, not film"
+Plastic_823,pet_bottle,0.473541,0.498097,0.480326,0.635272,remove,,not a drinks bottle
+Plastic_827,plastic_film,0.443012,0.455224,0.774763,0.747626,ask,,"clear thin-walled tray (provisional rule, Felix)"
+Plastic_828,plastic_film,0.510176,0.491180,0.477612,0.700136,ask,,"clear thin-walled tray (provisional rule, Felix)"
+Plastic_830,plastic_film,0.477612,0.467436,0.857531,0.921303,ask,,"clear thin-walled tray (provisional rule, Felix)"
+Plastic_831,plastic_film,0.468792,0.474220,0.758480,0.826323,ask,,"clear thin-walled tray (provisional rule, Felix)"
+Plastic_832,plastic_film,0.546025,0.451883,0.567643,0.635983,ask,,"takeaway container, tub or lid: thin-walled tray or rigid plastic?"
+Plastic_833,plastic_film,0.516282,0.497286,0.913161,0.940299,ask,,"clear thin-walled tray (provisional rule, Felix)"
+Plastic_835,plastic_film,0.487788,0.457938,0.601085,0.622795,ask,,"takeaway container, tub or lid: thin-walled tray or rigid plastic?"
+Plastic_836,plastic_film,0.466757,0.424695,0.648575,0.580733,ask,,"takeaway container, tub or lid: thin-walled tray or rigid plastic?"
+Plastic_837,plastic_film,0.487788,0.470828,0.552239,0.561737,ask,,"takeaway container, tub or lid: thin-walled tray or rigid plastic?"
+Plastic_838,plastic_film,0.467436,0.397823,0.457259,0.459146,ask,,"clear thin-walled tray (provisional rule, Felix)"
+Plastic_839,plastic_film,0.489145,0.455902,0.614654,0.575305,ask,,"clear thin-walled tray (provisional rule, Felix)"
+Plastic_840,plastic_film,0.523066,0.438942,0.481682,0.457259,ask,,"clear thin-walled tray (provisional rule, Felix)"
+Plastic_841,plastic_film,0.429444,0.453867,0.587517,0.535957,ask,,"takeaway container, tub or lid: thin-walled tray or rigid plastic?"
+Plastic_842,plastic_film,0.466079,0.449796,0.658073,0.744912,ask,,"clear thin-walled tray (provisional rule, Felix)"
+Plastic_843,plastic_film,0.467436,0.426730,0.731343,0.725916,ask,,"clear thin-walled tray (provisional rule, Felix)"
+Plastic_844,plastic_film,0.505427,0.444369,0.831750,0.698779,ask,,"clear thin-walled tray (provisional rule, Felix)"
+Plastic_845,plastic_film,0.496608,0.488467,0.499322,0.683853,remove,,"rigid or non-plastic object, not film"
+Plastic_846,plastic_film,0.492537,0.407734,0.860244,0.706920,ask,,"clear thin-walled tray (provisional rule, Felix)"
+Plastic_847,plastic_film,0.512212,0.470828,0.788331,0.767978,ask,,"clear thin-walled tray (provisional rule, Felix)"
+Plastic_848,plastic_film,0.448440,0.493216,0.693351,0.820896,ask,,"clear thin-walled tray (provisional rule, Felix)"
+Plastic_849,plastic_film,0.497286,0.459294,0.668928,0.834464,ask,,"clear thin-walled tray (provisional rule, Felix)"
+Plastic_850,plastic_film,0.503392,0.457259,0.447761,0.610583,ask,,"takeaway container, tub or lid: thin-walled tray or rigid plastic?"
+Plastic_851,plastic_film,0.463365,0.445726,0.668928,0.696065,ask,,"takeaway container, tub or lid: thin-walled tray or rigid plastic?"
+Plastic_852,plastic_film,0.464722,0.525102,0.812754,0.762551,ask,,"clear thin-walled tray (provisional rule, Felix)"
+Plastic_852,plastic_film,0.799864,0.128223,0.400271,0.256445,ask,,"clear thin-walled tray (provisional rule, Felix)"
+Plastic_855,plastic_film,0.476934,0.434871,0.845319,0.706920,ask,,"takeaway container, tub or lid: thin-walled tray or rigid plastic?"
+Plastic_857,plastic_film,0.553596,0.475577,0.710991,0.519674,ask,,"clear thin-walled tray (provisional rule, Felix)"
+Plastic_858,plastic_film,0.487110,0.446404,0.803256,0.691995,ask,,"takeaway container, tub or lid: thin-walled tray or rigid plastic?"
+Plastic_859,plastic_film,0.447083,0.428087,0.457259,0.717775,ask,,"clear thin-walled tray (provisional rule, Felix)"
+Plastic_860,plastic_film,0.485753,0.419946,0.632293,0.633650,ask,,"clear thin-walled tray (provisional rule, Felix)"
+Plastic_861,plastic_film,0.490502,0.360244,0.476255,0.582090,remove,,"rigid or non-plastic object, not film"
+Plastic_862,plastic_film,0.535957,0.448440,0.789688,0.842605,ask,,"clear thin-walled tray (provisional rule, Felix)"
+Plastic_865,plastic_film,0.582090,0.417910,0.773406,0.803256,ask,,"clear thin-walled tray (provisional rule, Felix)"
+Plastic_866,plastic_film,0.465400,0.448440,0.841248,0.818182,ask,,"clear thin-walled tray (provisional rule, Felix)"
+Plastic_866,plastic_film,0.093623,0.439620,0.105834,0.008141,ask,,"clear thin-walled tray (provisional rule, Felix)"
+Plastic_868,plastic_film,0.483039,0.438263,0.510176,0.816825,ask,,"clear thin-walled tray (provisional rule, Felix)"
+Plastic_869,plastic_film,0.504071,0.474220,0.731343,0.861601,ask,,"clear thin-walled tray (provisional rule, Felix)"
+Plastic_870,plastic_film,0.511533,0.447761,0.873813,0.827680,ask,,"clear thin-walled tray (provisional rule, Felix)"
+Plastic_871,plastic_film,0.548847,0.473541,0.812754,0.887381,ask,,"clear thin-walled tray (provisional rule, Felix)"
+Plastic_872,plastic_film,0.547490,0.471506,0.782904,0.834464,ask,,"clear thin-walled tray (provisional rule, Felix)"
+Plastic_873,plastic_film,0.533243,0.453189,0.778833,0.854817,ask,,"clear thin-walled tray (provisional rule, Felix)"
+Plastic_874,plastic_film,0.508820,0.455224,0.816825,0.763908,ask,,"takeaway container, tub or lid: thin-walled tray or rigid plastic?"
+Plastic_875,plastic_film,0.516282,0.504071,0.506106,0.967436,ask,,"clear thin-walled tray (provisional rule, Felix)"
+Plastic_877,plastic_film,0.521031,0.478969,0.835821,0.591588,ask,,"takeaway container, tub or lid: thin-walled tray or rigid plastic?"
+Plastic_879,plastic_film,0.486431,0.478290,0.614654,0.544098,ask,,"takeaway container, tub or lid: thin-walled tray or rigid plastic?"
+Plastic_880,plastic_film,0.489145,0.448440,0.744912,0.761194,ask,,"takeaway container, tub or lid: thin-walled tray or rigid plastic?"
+Plastic_881,plastic_film,0.466757,0.449118,0.629579,0.719132,ask,,"takeaway container, tub or lid: thin-walled tray or rigid plastic?"
+Plastic_882,plastic_film,0.476255,0.528494,0.803256,0.573948,ask,,"takeaway container, tub or lid: thin-walled tray or rigid plastic?"
+Plastic_883,plastic_film,0.462008,0.434871,0.715061,0.766621,ask,,"takeaway container, tub or lid: thin-walled tray or rigid plastic?"
+Plastic_884,plastic_film,0.513569,0.468114,0.736771,0.721845,ask,,"takeaway container, tub or lid: thin-walled tray or rigid plastic?"
+Plastic_885,plastic_film,0.458616,0.469471,0.694708,0.716418,ask,,"takeaway container, tub or lid: thin-walled tray or rigid plastic?"
+Plastic_886,plastic_film,0.544098,0.490502,0.637720,0.834464,ask,,"clear thin-walled tray (provisional rule, Felix)"
+Plastic_887,plastic_film,0.539349,0.464722,0.818182,0.834464,ask,,"clear thin-walled tray (provisional rule, Felix)"
+Plastic_888,plastic_film,0.487110,0.482361,0.640434,0.704206,ask,,"clear thin-walled tray (provisional rule, Felix)"
+Plastic_889,plastic_film,0.506106,0.428765,0.762551,0.819539,remove,,"rigid or non-plastic object, not film"
+Plastic_891,plastic_film,0.478969,0.508141,0.816825,0.766621,ask,,"clear thin-walled tray (provisional rule, Felix)"
+Plastic_892,plastic_film,0.506106,0.468114,0.724559,0.732700,ask,,"takeaway container, tub or lid: thin-walled tray or rigid plastic?"
+Plastic_893,plastic_film,0.523745,0.481682,0.727273,0.827680,ask,,"takeaway container, tub or lid: thin-walled tray or rigid plastic?"
+Plastic_894,plastic_film,0.536635,0.478969,0.720488,0.670285,ask,,"takeaway container, tub or lid: thin-walled tray or rigid plastic?"
+Plastic_895,plastic_film,0.531886,0.452510,0.529172,0.345997,ask,,"clear thin-walled tray (provisional rule, Felix)"
+Plastic_896,plastic_film,0.481004,0.462687,0.511533,0.499322,ask,,"clear thin-walled tray (provisional rule, Felix)"
+Plastic_897,plastic_film,0.520353,0.468114,0.584803,0.580733,ask,,"clear thin-walled tray (provisional rule, Felix)"
+Plastic_898,plastic_film,0.504071,0.488467,0.644505,0.719132,ask,,"clear thin-walled tray (provisional rule, Felix)"
+Plastic_899,plastic_film,0.526459,0.479647,0.843962,0.831750,ask,,"clear thin-walled tray (provisional rule, Felix)"
+Plastic_902,plastic_film,0.506106,0.489145,0.708277,0.747626,ask,,"clear thin-walled tray (provisional rule, Felix)"
+Plastic_903,plastic_film,0.489824,0.449796,0.729986,0.799186,ask,,"clear thin-walled tray (provisional rule, Felix)"
+Plastic_904,plastic_film,0.488467,0.504071,0.569878,0.541384,ask,,"clear thin-walled tray (provisional rule, Felix)"
+Plastic_905,plastic_film,0.465132,0.442817,0.598326,0.573222,ask,,"clear thin-walled tray (provisional rule, Felix)"
+Plastic_906,plastic_film,0.430265,0.437238,0.417015,0.589958,ask,,"clear thin-walled tray (provisional rule, Felix)"
+Plastic_907,plastic_film,0.505579,0.453975,0.581590,0.637378,ask,,"clear thin-walled tray (provisional rule, Felix)"
+Plastic_908,plastic_film,0.528591,0.423291,0.585774,0.567643,ask,,"clear thin-walled tray (provisional rule, Felix)"
+Plastic_909,plastic_film,0.466527,0.478382,0.497908,0.786611,ask,,"clear thin-walled tray (provisional rule, Felix)"
+Plastic_910,plastic_film,0.473501,0.448396,0.570432,0.779637,ask,,"clear thin-walled tray (provisional rule, Felix)"
+Plastic_913,plastic_film,0.516282,0.460651,0.747626,0.671642,ask,,"clear thin-walled tray (provisional rule, Felix)"
+Plastic_914,plastic_film,0.500000,0.415197,0.573948,0.632293,ask,,"clear thin-walled tray (provisional rule, Felix)"
+batch_1_000035,pet_bottle,0.217538,0.430962,0.416483,0.669456,remove,,not a drinks bottle
+batch_1_000035,pet_bottle,0.739849,0.439331,0.520301,0.820084,remove,,not a drinks bottle
+batch_1_000047,pet_bottle,0.501167,0.686003,0.836639,0.410668,remove,,not a drinks bottle
+batch_1_000048,beverage_carton,0.849475,0.651780,0.205368,0.672003,remove,,"not a drinks bottle (milk jug), not a carton"
+batch_1_000054,pet_bottle,0.519674,0.404463,0.280754,0.669456,remove,,not a drinks bottle
+batch_1_000054,metal_can,0.839322,0.360530,0.321356,0.548117,ask,,TACO calls this: Other plastic bottle
+batch_1_000054,metal_can,0.070653,0.644351,0.066935,0.008368,remove,,stray mini box next to the real one
+batch_1_000058,pet_bottle,0.702815,0.534868,0.383015,0.726639,remove,,not a drinks bottle
+batch_1_000106,pet_bottle,0.729893,0.860530,0.139470,0.231520,remove,,not a drinks bottle
+batch_1_000106,pet_bottle,0.911901,0.849372,0.176197,0.203626,remove,,not a drinks bottle
+batch_1_000129,paper_cardboard,0.492794,0.378661,0.182241,0.193863,relabel,beverage_carton,wrong class (visible in the photo)
+batch_2_000000,pet_bottle,0.488145,0.483264,0.239888,0.283124,remove,,not a drinks bottle
+batch_2_000035,paper_cardboard,0.106927,0.539749,0.213854,0.131102,ask,,TACO calls this: Plastic film
+batch_4_000097,plastic_film,0.434217,0.603208,0.195258,0.149233,ask,,TACO calls this: Squeezable tube
+batch_5_000005,beverage_carton,0.511669,0.600545,0.257876,0.323609,remove,,"paper cup, not a beverage carton"
+batch_5_000029,beverage_carton,0.439795,0.561367,0.113436,0.160391,remove,,"paper cup, not a beverage carton"
+batch_6_000015,beverage_carton,0.457579,0.879491,0.133071,0.130240,remove,,"paper cup, not a beverage carton"
+batch_6_000076,beverage_carton,0.229063,0.358438,0.176508,0.142259,remove,,"paper cup, not a beverage carton"
+batch_7_000036,paper_cardboard,0.601158,0.451259,0.128767,0.121037,ask,,TACO calls this: Single-use carrier bag
+batch_7_000036,paper_cardboard,0.557249,0.407186,0.116926,0.106566,ask,,TACO calls this: Plastic film
+batch_7_000044,beverage_carton,0.370990,0.375410,0.071120,0.036812,remove,,"paper cup, not a beverage carton"
+batch_7_000049,plastic_film,0.293741,0.558881,0.078718,0.166323,relabel,pet_bottle,wrong class (visible in the photo)
+batch_7_000049,plastic_film,0.258615,0.457944,0.104957,0.048246,remove,,"rigid or non-plastic object, not film (TACO: Spread tub)"
+batch_7_000078,pet_bottle,0.448606,0.601810,0.113421,0.050786,ask,,TACO calls this: Drink carton
+batch_7_000079,beverage_carton,0.387238,0.541802,0.083341,0.038578,remove,,"paper cup, not a beverage carton"
+batch_7_000085,beverage_carton,0.150226,0.362287,0.120181,0.045795,remove,,"paper cup, not a beverage carton"
+batch_8_000044,beverage_carton,0.775963,0.430961,0.098016,0.080902,remove,,"paper cup, not a beverage carton"
+batch_8_000051,paper_cardboard,0.814505,0.523013,0.241748,0.089261,relabel,pet_bottle,wrong class (visible in the photo)
+batch_9_000008,plastic_film,0.185844,0.404368,0.316363,0.111386,relabel,pet_bottle,wrong class (visible in the photo)
+batch_9_000008,plastic_film,0.048966,0.651135,0.075925,0.168354,ask,,"clear thin-walled tray (provisional rule, Felix)"
+batch_9_000053,plastic_film,0.252866,0.585347,0.048349,0.075425,remove,,"rigid or non-plastic object, not film (TACO: Cigarette)"
+batch_11_000034,pet_bottle,0.489075,0.490934,0.963273,0.817294,remove,,not a drinks bottle
+batch_11_000036,pet_bottle,0.476987,0.524407,0.905625,0.741980,remove,,not a drinks bottle
+batch_11_000094,plastic_film,0.431427,0.398187,0.490934,0.601116,ask,,TACO calls this: Clear plastic bottle
+batch_11_000094,plastic_film,0.459941,0.400976,0.572757,0.218968,ask,,TACO calls this: Wrapping paper
+batch_11_000097,paper_cardboard,0.762740,0.717518,0.117734,0.087588,ask,,TACO calls this: Other plastic container
+batch_12_000019,beverage_carton,0.607469,0.553696,0.148768,0.100418,remove,,"paper cup, not a beverage carton"
+batch_12_000019,plastic_film,0.455438,0.396284,0.181500,0.077988,remove,,"rigid or non-plastic object, not film (TACO: Plastic utensils)"
+batch_12_000019,plastic_film,0.560893,0.455366,0.184021,0.092168,ask,,"clear thin-walled tray (provisional rule, Felix)"
+batch_12_000033,plastic_film,0.435220,0.375012,0.098880,0.066575,ask,,TACO calls this: Other plastic bottle
+batch_12_000033,plastic_film,0.571179,0.405139,0.123599,0.066154,ask,,TACO calls this: Other plastic
+batch_12_000047,metal_can,0.525882,0.278524,0.040383,0.028577,ask,,TACO calls this: Disposable plastic cup
+batch_12_000047,metal_can,0.532884,0.258862,0.047873,0.017098,ask,,TACO calls this: Other plastic wrapper
+batch_12_000063,pet_bottle,0.721220,0.887029,0.317238,0.139470,ask,,TACO calls this: Plastic film
+batch_12_000084,plastic_film,0.186682,0.290668,0.057197,0.058364,remove,,"rigid or non-plastic object, not film (TACO: Plastic lid)"
+batch_13_000016,plastic_film,0.339377,0.854254,0.622966,0.291492,remove,,"rigid or non-plastic object, not film (TACO: Plastic straw)"
+batch_13_000019,plastic_film,0.580195,0.270572,0.483496,0.206416,remove,,"rigid or non-plastic object, not film (TACO: Plastic straw)"
+batch_13_000019,plastic_film,0.554161,0.543933,0.386797,0.262204,remove,,"rigid or non-plastic object, not film (TACO: Plastic straw)"
+batch_13_000025,plastic_film,0.740624,0.542454,0.057557,0.180924,remove,,"rigid or non-plastic object, not film (TACO: Plastic straw)"
+batch_13_000025,plastic_film,0.388087,0.130138,0.093953,0.157435,remove,,"rigid or non-plastic object, not film (TACO: Plastic straw)"
+batch_13_000025,plastic_film,0.388510,0.383114,0.104957,0.128869,remove,,"rigid or non-plastic object, not film (TACO: Plastic straw)"
+batch_13_000025,plastic_film,0.418981,0.766545,0.155743,0.046342,remove,,"rigid or non-plastic object, not film (TACO: Plastic straw)"
+batch_13_000025,plastic_film,0.311485,0.833519,0.132043,0.100302,remove,,"rigid or non-plastic object, not film (TACO: Plastic straw)"
+batch_13_000048,plastic_film,0.434721,0.591050,0.278059,0.402846,ask,,TACO calls this: Drink carton
+batch_14_000077,pet_bottle,0.556020,0.651325,0.531846,0.251046,ask,,TACO calls this: Other plastic bottle
+batch_15_000057,pet_bottle,0.563459,0.398187,0.007438,0.043236,remove,,stray mini box next to the real one
+batch_3_IMG_4865,paper_cardboard,0.399814,0.357043,0.472338,0.320781,ask,,TACO calls this: Plastic film
+batch_3_IMG_4874,paper_cardboard,0.336588,0.300558,0.494654,0.458856,relabel,plastic_film,wrong class (visible in the photo)
+batch_3_IMG_4915,pet_bottle,0.506741,0.470014,0.444444,0.940028,remove,,not a drinks bottle
+batch_3_IMG_4939,beverage_carton,0.456532,0.160391,0.362622,0.320781,remove,,"paper cup, not a beverage carton"
+batch_3_IMG_4969,pet_bottle,0.323661,0.403944,0.023501,0.035252,ask,,TACO calls this: Glass bottle
+batch_3_IMG_5044,paper_cardboard,0.574616,0.797071,0.267782,0.294282,relabel,beverage_carton,wrong class (visible in the photo)
+batch_3_IMG_5064,plastic_film,0.233372,0.362505,0.394399,0.640996,ask,,"clear thin-walled tray (provisional rule, Felix)"
+batch_3_IMG_5067,plastic_film,0.865411,0.575314,0.269177,0.213389,ask,,TACO calls this: Aluminium blister pack
+78,beverage_carton,0.523457,0.338272,0.019753,0.009877,remove,,stray mini box next to the real one
