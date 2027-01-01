@@ -1,12 +1,12 @@
 # Split options v1 (seed 42)
 
-All public boxes: pet_bottle 284, plastic_film 244, beverage_carton 290, metal_can 276, paper_cardboard 285
+All public boxes: pet_bottle 271, plastic_film 243, beverage_carton 287, metal_can 276, paper_cardboard 281
 
 Validation boxes per fold, smallest to largest fold (sum over the five folds).
 
 | option | val images | pet_bottle | plastic_film | beverage_carton | metal_can | paper_cardboard | train-only images |
 |---|---|---|---|---|---|---|---|
-| A: TACO in the folds, TetraPack block train-only | 217 per fold | 46-66 (284) | 41-58 (244) | 30-77 (214) | 41-72 (276) | 53-61 (285) | 55 |
-| B: everything in the folds | 228 per fold | 44-71 (284) | 41-58 (244) | 30-115 (290) | 42-73 (276) | 53-60 (285) | 0 |
-| C: TACO train-only | 186 per fold | 15-32 (103) | 35-39 (180) | 22-99 (253) | 37-40 (196) | 37-39 (192) | 210 |
-| D: TACO and TetraPack block train-only | 175 per fold | 16-31 (103) | 35-37 (180) | 23-75 (177) | 37-41 (196) | 37-39 (192) | 265 |
+| A: TACO in the folds, TetraPack block train-only | 217 per fold | 42-66 (271) | 43-54 (243) | 28-78 (211) | 40-71 (276) | 53-59 (281) | 55 |
+| B: everything in the folds | 228 per fold | 39-67 (271) | 43-53 (243) | 31-112 (287) | 40-71 (276) | 51-59 (281) | 0 |
+| C: TACO train-only | 187 per fold | 15-32 (103) | 37-38 (188) | 23-99 (253) | 38-40 (196) | 37-39 (192) | 205 |
+| D: TACO and TetraPack block train-only | 176 per fold | 16-31 (103) | 37-39 (188) | 23-73 (177) | 37-41 (196) | 37-39 (192) | 260 |

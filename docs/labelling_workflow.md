@@ -19,14 +19,15 @@ snake_case names, nothing else. Label Studio numbers labels **alphabetically** o
 ## Public export -> data store -> folds
 
 ```
-python scripts/ingest_public.py --export <export dir> --exclude configs/exclude_v1.csv   # MV_DATA must be empty
+python scripts/ingest_public.py --export <export dir> --exclude configs/exclude_v1.csv --review configs/label_fixes_v1.csv  # MV_DATA must be empty
 python scripts/build_manifest.py && python scripts/check_labels.py
 python scripts/compare_split_options.py --version v1 --leave-out configs/tetrapack_leave_out_v1.txt
 python scripts/make_splits.py --version v1 --train-only tetrapack:v1_8 --leave-out configs/tetrapack_leave_out_v1.txt
 ```
 
-Corrections are made in Label Studio, and the newest export counts. `--review configs/label_review_v1.csv` belongs to
-the export of 31.12.2026 (14:21) only; the ingest refuses it for any other export.
+Corrections are made in Label Studio, and the newest export counts. A table for `--review` belongs to one export only,
+and the ingest refuses it for any other: `configs/label_fixes_v1.csv` fits the final export of 01.01.2027 (one stray
+box), `configs/label_review_v1.csv` the export of 31.12.2026 (14:21).
 
 Do not rename labels inside an existing project that already has annotations; the remap handles old names.
 
