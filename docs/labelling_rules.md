@@ -15,7 +15,7 @@ Eine Regel pro Zeile, mit Datum und Beispielbild-ID. Klassennamen bleiben englis
 | 31.12.2026 | Formstabile Kunststoffe werden nicht gelabelt (Sortierrest): undurchsichtige oder farbige Schalen, Joghurtbecher, Kunststoffdosen, Shampoo- und Spülmittelflaschen, dickwandige Behälter. | Shampoo-Pumpflasche, Joghurtbecher, Margarinedose, Weithalsbehälter mit Fruchtstücken |
 | 31.12.2026 | Soßenflaschen und milchig-trübe Kanister werden nicht gelabelt, auch wenn sie ein Getränk enthielten (mit Felix abgestimmt, 01.01.2027; im Konzept nicht genannt). | Senf-Quetschflasche, Milchkanister mit Griff |
 | 31.12.2026 | `metal_can`: neben Getränke- und Konservendosen auch Aluminiumfolie und andere Metallobjekte (mit Felix abgestimmt). Der Label-Name bleibt `metal_can`. Abweichung von den Beispielen in Tabelle 5 des Konzepts (Alu- und Konservendosen); die dort genannte Zielfraktion „Fe- / NE-Metalle“ umfasst diese Objekte bereits. | Getränkedose, Aluminiumfolie |
-| 31.12.2026 | Pappbecher werden nicht gelabelt, also auch nicht als `beverage_carton` (**vorläufig**, Bestätigung offen). Tabelle 5 nennt für diese Klasse nur Milch- und Saftkartons. | Pappbecher |
+| 31.12.2026 | Pappbecher werden nicht gelabelt, also auch nicht als `beverage_carton`. Tabelle 5 nennt für diese Klasse nur Milch- und Saftkartons. | Pappbecher |
 
 ## Abgrenzung der Kunststoffe (Stand 01.01.2027)
 
