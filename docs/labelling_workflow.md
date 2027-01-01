@@ -48,3 +48,14 @@ Do not rename labels inside an existing project that already has annotations; th
 
 Label Studio, `configs/labelstudio.xml`, export YOLO per recording series, then
 `python scripts/ingest_labelstudio.py --export <dir> --series YYYYMMDD_<szenario>_<licht>`.
+
+All own photos in one export (used for the test set of 01.01.2027, `MV_own_test_export_2`):
+
+```
+python scripts/ingest_own_test.py --export <export dir> --out <dir>/muellvision_test_dataset
+python scripts/build_manifest.py   # MV_DATA = training folder with the test folder's own/ copied into it
+python scripts/make_splits.py --version v2 --train-only tetrapack:v1_8 --leave-out configs/tetrapack_leave_out_v1.txt
+```
+
+Recording dates are mapped to series in `configs/own_series_v2.yaml`; `configs/exclude_own_v2.csv` lists photos left out.
+The folds of v2 are the same files as in v1. Keep the test folder apart from the training folder until the final run.

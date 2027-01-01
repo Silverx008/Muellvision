@@ -46,8 +46,8 @@ python scripts/download_taco.py && python scripts/convert_taco.py
 # 2. Boxes for the folder datasets: propose, then review in Label Studio (docs/labelling_workflow.md)
 python scripts/prelabel.py --sources realwaste trashnet
 python scripts/import_reviewed.py --folder realwaste/Plastic --export path\to\ls_export
-# 3. Own test photos (Label Studio YOLO export per recording series)
-python scripts/ingest_labelstudio.py --export path\to\export --series 20261204_band_tageslicht
+# 3. Own test photos (one Label Studio YOLO export with all own photos)
+python scripts/ingest_own_test.py --export path\to\export --out path\to\muellvision_test_dataset
 # 4. Manifest, checks, splits
 python scripts/build_manifest.py && python scripts/check_labels.py
 python scripts/make_splits.py --version v1 --seed 42

@@ -67,3 +67,12 @@ def test_identical_images_share_a_fold(data_store):
     s = make_splits(rows, seed=3)
     for _, va in s["folds"]:
         assert (pub[0]["path"] in va) == (pub[-1]["path"] in va)
+
+
+def test_v2_keeps_the_folds_of_v1_and_tests_on_own_photos_only():
+    from mv.paths import SPLITS
+
+    for f in sorted((SPLITS / "v1").glob("fold_*/*.txt")):
+        assert (SPLITS / "v2" / f.parent.name / f.name).read_bytes() == f.read_bytes()
+    test = (SPLITS / "v2" / "test.txt").read_text().splitlines()
+    assert test and all(p.startswith("own/") for p in test)

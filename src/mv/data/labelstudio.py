@@ -96,3 +96,49 @@ def ingest_series(export: Path, series: str, dst_root: Path, source: str = "own"
         text = remap_yolo_text(lbl.read_text(), remap, str(lbl)) if lbl.exists() else ""
         (out / "labels" / f"{stem}.txt").write_text(text)
     return len(imgs)
+
+
+DATE = re.compile(r"(20\d{2})-?([01]\d)-?([0-3]\d)")
+
+
+def ingest_own(
+    export: Path, dst_root: Path, series_by_date: dict[str, str], exclude: set[str] = frozenset(), max_side: int = 1280
+) -> dict[str, int]:
+    """One export of all own photos -> ``own/<series>/``, sorted by the recording date in the file name.
+
+    File names stay as they are (without the Label Studio prefix). Every photo is written again without EXIF, so
+    no GPS position gets into the dataset. Every name in ``exclude`` must be in the export.
+    """
+    from PIL import Image, ImageOps
+
+    from mv.data.merge import parse_boxes
+    from mv.data.public_export import original_name
+    from mv.data.yolo import write_labels
+
+    remap = export_remap(export)
+    imgs = {original_name(p.stem): p for p in sorted((export / "images").iterdir()) if p.suffix.lower() in IMG_EXTS}
+    if missing := sorted(set(exclude) - set(imgs)):
+        raise ValueError(f"exclude list names images that are not in the export: {missing[:5]}")
+    out_root = dst_root / "own"
+    if out_root.exists() and any(out_root.iterdir()):
+        raise FileExistsError(f"{out_root} is not empty. Use an empty folder for a new test set.")
+    counts: dict[str, int] = {}
+    for name, img in sorted(imgs.items()):
+        if name in exclude:
+            continue
+        day = DATE.search(name)
+        if not day or "".join(day.groups()) not in series_by_date:
+            raise ValueError(f"{name}: no recording series for this date")
+        series = series_by_date["".join(day.groups())]
+        lbl = export / "labels" / f"{img.stem}.txt"
+        boxes = parse_boxes(remap_yolo_text(lbl.read_text(), remap, str(lbl)) if lbl.exists() else "")
+        dst = out_root / series / "images" / f"{name}.jpg"
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        with Image.open(img) as im:
+            im = ImageOps.exif_transpose(im).convert("RGB")
+            im.thumbnail((max_side, max_side), Image.LANCZOS)
+            im.info.clear()
+            im.save(dst, quality=92)
+        write_labels(out_root / series / "labels" / f"{name}.txt", boxes)
+        counts[series] = counts.get(series, 0) + 1
+    return counts

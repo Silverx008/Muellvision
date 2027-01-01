@@ -91,3 +91,29 @@ def test_check_label_dir_flags_ids_outside_range(tmp_path):
     (tmp_path / "x.txt").write_text("5 0.5 0.5 0.2 0.2\n")
     n, errors = check_label_dir(tmp_path)
     assert n == 1 and "class id 5" in errors[0]
+
+
+def test_ingest_own_sorts_by_date_and_drops_exif(tmp_path):
+    from PIL import Image
+
+    from mv.data.labelstudio import ingest_own
+
+    names = ["0a1b2c3d__IMG20261205090000", "0a1b2c3e-20261229_160000", "0a1b2c3f-20261229_170000"]
+    exp = _yolo_export(tmp_path / "exp", FEMI, {n: "3 0.5 0.5 0.2 0.2\n" for n in names})
+    exif = Image.Exif()
+    exif[274] = 6  # stored rotated
+    exif.get_ifd(0x8825)[1] = "N"
+    for n in names:
+        Image.new("RGB", (2000, 1000)).save(exp / "images" / f"{n}.jpg", exif=exif)
+    days = {"20261205": "20261205_matte_led", "20261229": "20261229_matte_led"}
+    out = tmp_path / "data"
+    assert ingest_own(exp, out, days, {"20261229_170000"}) == {"20261205_matte_led": 1, "20261229_matte_led": 1}
+    with Image.open(out / "own/20261205_matte_led/images/IMG20261205090000.jpg") as im:
+        assert im.size == (640, 1280) and not im.getexif()
+    assert (out / "own/20261229_matte_led/labels/20261229_160000.txt").read_text().startswith("0 0.5")
+    with pytest.raises(FileExistsError):
+        ingest_own(exp, out, days)
+    with pytest.raises(ValueError, match="no recording series"):
+        ingest_own(exp, tmp_path / "other", {"20261205": "x"})
+    with pytest.raises(ValueError, match="not in the export"):
+        ingest_own(exp, tmp_path / "other2", days, {"nope"})
