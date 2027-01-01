@@ -1,5 +1,36 @@
 # Labelling workflow
 
+## Label names and class ids
+
+Every Label Studio project uses `configs/labelstudio.xml` (Settings > Labeling Interface > Code): the five
+snake_case names, nothing else. Label Studio numbers labels **alphabetically** on export, so its ids never match
+`configs/classes.yaml`. The import scripts therefore remap by label name, using the alias table
+`configs/maps/labelstudio.yaml` (it also covers the names of our first two projects, e.g. "PET Flasche",
+"Pet bottle", "Plastik"). An unknown label name stops the import.
+
+- Check an export before importing: `python scripts/remap_labelstudio.py --export <dir> --dry-run`
+- Converted copy (YOLO or COCO): `python scripts/remap_labelstudio.py --export <dir> --out <new dir>` or
+  `--coco result.json --out result_mv.json`
+- Check any folder of YOLO labels for ids 0-4: `python scripts/check_labels.py --dir <labels dir>`
+
+- Merge several exports into one clean folder (own photos split off into `own/`, overlaps and disagreements in
+  `merge_report.csv`): `python scripts/merge_labelstudio.py --out <new dir> --export <A> --export <B> --images <dir>`
+
+## Public export -> data store -> folds
+
+```
+python scripts/ingest_public.py --export <export dir> --exclude configs/exclude_v1.csv --review configs/label_fixes_v1.csv  # MV_DATA must be empty
+python scripts/build_manifest.py && python scripts/check_labels.py
+python scripts/compare_split_options.py --version v1 --leave-out configs/tetrapack_leave_out_v1.txt
+python scripts/make_splits.py --version v1 --train-only tetrapack:v1_8 --leave-out configs/tetrapack_leave_out_v1.txt
+```
+
+Corrections are made in Label Studio, and the newest export counts. A table for `--review` belongs to one export only,
+and the ingest refuses it for any other: `configs/label_fixes_v1.csv` fits the final export of 01.01.2027 (one stray
+box), `configs/label_review_v1.csv` the export of 31.12.2026 (14:21).
+
+Do not rename labels inside an existing project that already has annotations; the remap handles old names.
+
 ## Public folder data (RealWaste / TrashNet): review pre-labels
 
 1. `python scripts/prelabel.py --sources realwaste trashnet` writes proposals to `<folder>/labels_auto/` and

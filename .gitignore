@@ -1,7 +1,7 @@
 # Data, weights and run output never go into git (see CLAUDE.md)
-data/
-datasets/
-runs/
+/data/
+/datasets/
+/runs/
 *.pt
 *.pth
 *.onnx
