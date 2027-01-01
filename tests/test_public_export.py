@@ -89,6 +89,21 @@ def test_exclude_list(tmp_path):
         ingest_public(exp, tmp_path / "data2", exclude=lst)
 
 
+def test_second_copy_is_dropped_by_full_name(tmp_path):
+    exp = _export(tmp_path / "exp")
+    for sub, ext in (("images", "jpg"), ("labels", "txt")):
+        shutil.copy(exp / sub / f"bbbbbbbb-batch_1_000001.{ext}", exp / sub / f"99999999-batch_1_000001.{ext}")
+    (exp / "labels" / "99999999-batch_1_000001.txt").write_text("")
+    lst = tmp_path / "exclude.csv"
+    lst.write_text("image,reason\n99999999-batch_1_000001,test\n77777777-gone_1,test\n")
+    stats = ingest_public(exp, tmp_path / "data", exclude=lst)
+    assert stats["second copies dropped by list"] == 1
+    assert (tmp_path / "data/taco/batch_1/labels/batch_1_000001.txt").read_text().strip()
+    lst.write_text("image,reason\n99999999-batch_1_000001,test\nbbbbbbbb-batch_1_000001,test\n")
+    with pytest.raises(ValueError, match="every copy"):
+        ingest_public(exp, tmp_path / "data2", exclude=lst)
+
+
 def test_rotated_image_is_stored_upright(tmp_path):
     exp = _export(tmp_path / "exp")
     exif = Image.Exif()

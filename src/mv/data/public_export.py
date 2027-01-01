@@ -5,7 +5,8 @@ The export mixes several public datasets in one folder. Every image is sorted ba
 are kept once, and images larger than ``max_side`` are downscaled (EXIF rotation applied first, because Label Studio
 draws boxes on the rotated image). The export itself is only read.
 
-Optional: an exclude list (``configs/exclude_v1.csv``) leaves out images with label problems. A label review table
+Optional: an exclude list (``configs/exclude_v1.csv``) leaves out images with label problems. A row that gives the
+full export name ('hash-name') drops only that copy of an image that was imported twice. A label review table
 (``configs/label_review_v1.csv``) applies its rows with action ``remove`` or ``relabel`` to the copied labels; a row
 names the box by image, class and position, so nothing is changed by accident.
 """
@@ -126,12 +127,20 @@ def ingest_public(
     if set(fixes) - names:
         raise ValueError(f"review names images that are not in the export: {sorted(set(fixes) - names)[:5]}")
     skip = read_exclude(exclude) if exclude else set()
-    if skip - names:
-        raise ValueError(f"exclude list names images that are not in the export: {sorted(skip - names)[:5]}")
+    copies = {n for n in skip if PREFIX.match(n)}  # a copy that is gone from a later export needs no action
+    missing = sorted(skip - copies - names)
+    if missing:
+        raise ValueError(f"exclude list names images that are not in the export: {missing[:5]}")
+    lost = {original_name(n) for n in copies} - {original_name(p.stem) for p in imgs if p.stem not in copies} - skip
+    if lost & names:
+        raise ValueError(f"exclude list would drop every copy of: {sorted(lost & names)[:5]}")
     for img in imgs:
         name = original_name(img.stem)
         if name in skip:
             stats["images excluded by list"] += 1
+            continue
+        if img.stem in copies:
+            stats["second copies dropped by list"] += 1
             continue
         source, series = classify(name)
         h = sha1(img)
