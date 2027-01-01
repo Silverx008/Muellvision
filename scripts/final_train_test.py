@@ -1,6 +1,6 @@
 """Final model: retrain the chosen variant on ALL public data, then evaluate ONCE on the own-photo test set.
 
-  python scripts/final_train_test.py --model yolo26n --split v1 --i-know-this-uses-the-test-set
+  python scripts/final_train_test.py --model yolo26n --split v2 --i-know-this-uses-the-test-set
 
 The test set is used exactly once (project rule). The result goes to results/test_final.csv.
 """
@@ -18,7 +18,7 @@ from mv.train import run_name, train
 
 ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
 ap.add_argument("--model", required=True)
-ap.add_argument("--split", default="v1")
+ap.add_argument("--split", default="v2")
 ap.add_argument("--cfg", type=Path, default=CONFIGS / "train" / "base.yaml")
 ap.add_argument("--device")
 ap.add_argument("--i-know-this-uses-the-test-set", dest="ok", action="store_true")
