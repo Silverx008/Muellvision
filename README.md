@@ -22,6 +22,7 @@ Our own photos form the held-out test set and are used exactly once, for the fin
 |---|---|
 | Laptop (i5, no GPU) | data prep, label checks, splits, `--smoke` training runs |
 | Google Colab (T4) | training and evaluation: [`notebooks/colab_train.ipynb`](notebooks/colab_train.ipynb) |
+| Kaggle (T4, free quota) | training only: [`notebooks/kaggle_train.ipynb`](notebooks/kaggle_train.ipynb), bring the runs back with `scripts/import_runs.py` |
 | Lab PC (RTX 4090) | training and evaluation with the same CLI commands, inference benchmark |
 | Arduino Uno Q | INT8 model, `edge/unoq/` |
 
@@ -71,7 +72,7 @@ configs/     classes.yaml (source of truth), maps/ (dataset -> class maps), trai
 src/mv/      importable code: data/ (ingest, TACO, pre-labels, manifest, checks), splits, train, evaluate,
              residual (τ rule), bench, explog
 scripts/     one CLI per job (see Pipeline)
-notebooks/   Colab entry point
+notebooks/   Colab and Kaggle entry points
 manifests/   manifest.csv (one row per image, no pixels)
 splits/      committed split lists (paths relative to MV_DATA); v1 frozen at M3
 results/     experiments.csv (auto), cv_summary.csv, tau.csv, bench.csv, test_final.csv, figures/
